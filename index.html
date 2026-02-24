@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Grechis ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #ffe4e1;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        #boton-abrir {
+            padding: 20px 40px;
+            font-size: 22px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+            z-index: 100;
+        }
+
+        .carta-container {
+            display: none;
+            width: 85%;
+            max-width: 450px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 10;
+            animation: aparecer 1.5s ease;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: #ff4d6d; font-size: 35px; }
+        p { color: #444; line-height: 1.8; font-size: 16px; text-align: justify; }
+        .firma { font-family: 'Dancing Script', cursive; font-size: 28px; color: #ff4d6d; margin-top: 25px; display: block; }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart { position: absolute; color: #ff4d6d; font-size: 20px; pointer-events: none; animation: lluvia linear forwards; }
+        @keyframes lluvia { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <button id="boton-abrir" onclick="mostrarCarta()">Abrir tu carta, Grechis 💌</button>
+
+    <audio id="musica" loop>
+        <source src="cuco.mp3" type="audio/mpeg">
+        Tu navegador no soporta el audio.
+    </audio>
+
+    <div class="carta-container" id="carta">
+        <h1>Grechis,</h1>
+        <p>
+            Te voy a ser muy honesto: sé que solo han pasado dos semanas, pero hay conexiones que no entienden de calendarios. No puedo evitar sentir algo especial contigo; tienes una chispa que me descoloca de la mejor manera.
+        </p>
+        <p>
+            Me pareces una persona increíblemente linda, y no hablo solo de lo bella que eres por fuera (que me encanta), sino de esa esencia tan dulce que transmites. Me daban muchas ganas de que lo supieras, simplemente porque estar cerca de ti me hace sentir muy bien.
+        </p>
+        <p>
+            Gracias por aparecer y por dejarme conocer esa parte de ti que es tan auténtica. No tengo todas las palabras todavía, pero quería que supieras que mi día se ilumina un poquito más cada vez que te leo o te veo.
+        </p>
+        <span class="firma">te amo mucho grechis💕</span>
+    </div>
+
+    <script>
+        function mostrarCarta() {
+            // Ocultar botón y mostrar carta
+            document.getElementById('boton-abrir').style.display = 'none';
+            document.getElementById('carta').style.display = 'block';
+
+            // Reproducir música
+            var audio = document.getElementById('musica');
+            audio.play().catch(function(error) {
+                console.log("El audio no pudo iniciarse automáticamente: " + error);
+            });
+
+            // Lluvia de corazones
+            for (let i = 0; i < 60; i++) {
+                setTimeout(crearCorazon, i * 150);
+            }
+        }
+
+        function crearCorazon() {
+            const h = document.createElement('div');
+            h.classList.add('heart');
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.top = '-10%';
+            h.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            h.style.opacity = Math.random();
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
